@@ -314,6 +314,28 @@ export const INFLUENCERS: Partner[] = [
     ],
     links: [{ type: 'instagram', url: 'https://www.instagram.com/trener_miro_sw/', label: '@trener_miro_sw' }],
   },
+  {
+    id: 'od-zera-do-tajlandii',
+    name: 'Od Zera Do Tajlandii',
+    logoShape: 'photo',
+    glow: 'rgba(255,140,40,.26)',
+    role: { nl: 'Creator · Thailand & Muay Thai', en: 'Creator · Thailand & Muay Thai', pl: 'Twórca · Tajlandia i Muay Thai' },
+    description: {
+      nl: 'Od Zera Do Tajlandii („Van nul naar Thailand”) is een Poolse creator die op 5 januari 2027 in Krabi begint en Thailand vanaf nul ontdekt: reizen, cultuur, Muay Thai en het dagelijks leven ter plaatse. Volg het avontuur op Instagram en Facebook.',
+      en: 'Od Zera Do Tajlandii (“From Zero to Thailand”) is a Polish creator starting in Krabi on 5 January 2027 and discovering Thailand from scratch: travel, culture, Muay Thai and everyday local life. Follow the journey on Instagram and Facebook.',
+      pl: 'Od Zera Do Tajlandii to twórca, który 5 stycznia 2027 startuje w Krabi i od zera odkrywa Tajlandię: podróże, kulturę, Muay Thai i lokalne życie – pokazując prawdziwą codzienność. Obserwuj tę przygodę na Instagramie i Facebooku.',
+    },
+    logo: '/images/partners/od-zera-do-tajlandii.webp',
+    tags: [
+      { nl: 'Muay Thai', en: 'Muay Thai', pl: 'Muay Thai' },
+      { nl: 'Reizen', en: 'Travel', pl: 'Podróże' },
+      { nl: 'Thailand · Krabi', en: 'Thailand · Krabi', pl: 'Tajlandia · Krabi' },
+    ],
+    links: [
+      { type: 'instagram', url: 'https://www.instagram.com/odzera_do_tajlandii/', label: '@odzera_do_tajlandii' },
+      { type: 'facebook', url: 'https://www.facebook.com/share/1dtBaqKmN4/', label: 'Od Zera Do Tajlandii' },
+    ],
+  },
 ];
 
 export const PARTNERS_HERO_IMAGE = '/images/partners/marris-gym-groep.webp';
