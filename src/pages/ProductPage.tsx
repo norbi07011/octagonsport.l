@@ -102,10 +102,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({ slug }) => {
   })();
 
   const shippingAccordionText = language === 'pl'
-    ? 'Dostawa do Holandii: 7–10 dni roboczych. Koszt wysyłki zależy od wagi: paczka do skrzynki €4,95, do 10 kg €7,95, 10–23 kg €17,95 – darmowa dostawa od €99 (poza ciężkimi produktami powyżej 23 kg). Masz 14 dni na odstąpienie od umowy bez podania przyczyny. Koszt odesłania pokrywa kupujący; zwrot na adres w Someren (NL). Szczegóły: strona „Dostawa i zwroty”.'
+    ? 'Dostawa do Holandii: 7–10 dni roboczych. Wysyłka kosztuje €7,95 (odbiór w punkcie PostNL €7,45); cięższe paczki powyżej 10 kg są droższe – darmowa dostawa od €99 (poza ciężkimi produktami powyżej 23 kg). Masz 14 dni na odstąpienie od umowy bez podania przyczyny. Koszt odesłania pokrywa kupujący; zwrot na adres w Someren (NL). Szczegóły: strona „Dostawa i zwroty”.'
     : language === 'en'
-    ? 'Delivery to the Netherlands: 7–10 business days. Shipping depends on weight: letterbox parcel €4.95, up to 10 kg €7.95, 10–23 kg €17.95 – free from €99 (except heavy items over 23 kg). You have 14 days to withdraw from your purchase without giving a reason. Return shipping costs are paid by the customer; returns go to our address in Someren (NL). See “Shipping & returns” for details.'
-    : 'Levertijd Nederland: 7–10 werkdagen. Verzendkosten op basis van gewicht: brievenbuspakje €4,95, tot 10 kg €7,95, 10–23 kg €17,95 – gratis vanaf €99 (behalve zware artikelen boven 23 kg). Je hebt 14 dagen bedenktijd. De kosten van het terugsturen zijn voor eigen rekening; retouren gaan naar ons adres in Someren. Zie „Verzending & retourneren” voor alle details.';
+    ? 'Delivery to the Netherlands: 7–10 business days. Shipping costs €7.95 (pick-up at a PostNL point €7.45); heavier parcels over 10 kg cost more – free from €99 (except heavy items over 23 kg). You have 14 days to withdraw from your purchase without giving a reason. Return shipping costs are paid by the customer; returns go to our address in Someren (NL). See “Shipping & returns” for details.'
+    : 'Levertijd Nederland: 7–10 werkdagen. Verzending kost €7,95 (ophalen bij een PostNL-punt €7,45); zwaardere pakketten boven 10 kg zijn duurder – gratis vanaf €99 (behalve zware artikelen boven 23 kg). Je hebt 14 dagen bedenktijd. De kosten van het terugsturen zijn voor eigen rekening; retouren gaan naar ons adres in Someren. Zie „Verzending & retourneren” voor alle details.';
 
   if (!foundProduct) {
     return (
@@ -366,7 +366,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ slug }) => {
                     <span className="font-mono font-bold text-white">{formatEur(q.price)}</span>
                   </div>
                   <p className="text-neutral-400 mt-1">
-                    {tierLabel} · ≈ {kg} kg ·{' '}
+                    {q.tier === 'small' ? '' : `${tierLabel} · ≈ ${kg} kg · `}
                     {q.heavy
                       ? (language === 'pl' ? 'ciężka paczka, nie obejmuje jej darmowa dostawa' : language === 'en' ? 'heavy parcel, not covered by free shipping' : 'zwaar pakket, valt niet onder gratis verzending')
                       : (language === 'pl' ? `gratis od ${formatEur(FREE_SHIPPING_THRESHOLD)}` : language === 'en' ? `free from ${formatEur(FREE_SHIPPING_THRESHOLD)}` : `gratis vanaf ${formatEur(FREE_SHIPPING_THRESHOLD)}`)}

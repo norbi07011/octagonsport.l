@@ -12,6 +12,10 @@
 //
 // Cena dla klienta NIE zależy od tego, czy paczka idzie z NL czy z PL –
 // klient płaci jedną stawkę, różnicę bierze sklep.
+//
+// Od 6.12.2026 nie ma taniej stawki „do skrzynki” (€4,95): kilka cienkich rzeczy i tak
+// nie mieści się w skrzynce, a część paczek idzie z Polski – sklep do nich dokładał.
+// Najniższa wysyłka to teraz zwykła paczka: €7,95 do domu / €7,45 do punktu PostNL.
 // Wszystkie ceny poniżej są cenami dla klienta, z 21% btw.
 // =====================================================================
 import { CartItem, Product } from '../types';
@@ -22,11 +26,10 @@ export const FREE_SHIPPING_THRESHOLD = 99;
 /** Maksymalna waga jednej zwykłej paczki (limit PostNL). */
 export const MAX_PARCEL_KG = 23;
 
-export type ParcelTier = 'letterbox' | 'small' | 'medium' | 'heavy' | 'xheavy';
+export type ParcelTier = 'small' | 'medium' | 'heavy' | 'xheavy';
 
 export const TIERS: Record<ParcelTier, { maxKg: number; home: number; pickup: number; label: { nl: string; en: string; pl: string } }> = {
-  letterbox: { maxKg: 2, home: 4.95, pickup: 4.95, label: { nl: 'Brievenbuspakje (tot 2 kg)', en: 'Letterbox parcel (up to 2 kg)', pl: 'Paczka do skrzynki (do 2 kg)' } },
-  small: { maxKg: 10, home: 7.95, pickup: 7.45, label: { nl: 'Pakket tot 10 kg', en: 'Parcel up to 10 kg', pl: 'Paczka do 10 kg' } },
+  small: { maxKg: 10, home: 7.95, pickup: 7.45, label: { nl: 'Verzending', en: 'Shipping', pl: 'Wysyłka' } },
   medium: { maxKg: 23, home: 17.95, pickup: 17.45, label: { nl: 'Pakket 10–23 kg', en: 'Parcel 10–23 kg', pl: 'Paczka 10–23 kg' } },
   heavy: { maxKg: 31.5, home: 34.95, pickup: 34.95, label: { nl: 'Zwaar pakket 23–31,5 kg', en: 'Heavy parcel 23–31.5 kg', pl: 'Ciężka paczka 23–31,5 kg' } },
   xheavy: { maxKg: 40, home: 49.95, pickup: 49.95, label: { nl: 'Extra zwaar pakket 31,5–40 kg', en: 'Extra heavy parcel 31.5–40 kg', pl: 'Bardzo ciężka paczka 31,5–40 kg' } },
@@ -38,7 +41,7 @@ export const FREIGHT_KG = 40;
 export interface ShippingProfile {
   /** Szacowana waga z opakowaniem (kg). */
   kg: number;
-  /** Mieści się w skrzynce na listy (brievenbus, max 38 × 26,5 × 3,2 cm). */
+  /** Mieści się w skrzynce na listy (brievenbus, max 38 × 26,5 × 3,2 cm). Obecnie nie wpływa na cenę. */
   letterbox: boolean;
 }
 
@@ -129,7 +132,6 @@ export interface ShippingQuote {
   fullFee: number;
   parcels: Parcel[];
   totalKg: number;
-  letterbox: boolean;
   freeApplied: boolean;
   /** Dopłata za ciężkie paczki (>23 kg), której nie obejmuje darmowa dostawa. */
   heavyFee: number;
@@ -137,8 +139,7 @@ export interface ShippingQuote {
   freightItems: string[];
 }
 
-const tierFor = (kg: number, letterbox: boolean): ParcelTier => {
-  if (letterbox && kg <= TIERS.letterbox.maxKg) return 'letterbox';
+const tierFor = (kg: number): ParcelTier => {
   if (kg <= TIERS.small.maxKg) return 'small';
   if (kg <= TIERS.medium.maxKg) return 'medium';
   if (kg <= TIERS.heavy.maxKg) return 'heavy';
@@ -153,7 +154,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
  * cięższe produkty (np. worek 30 kg) idą osobną paczką.
  */
 export const calcShipping = (cart: CartItem[], subtotal: number, method: DeliveryMethod = 'home'): ShippingQuote => {
-  const units: { kg: number; letterbox: boolean; name: string }[] = [];
+  const units: { kg: number; name: string }[] = [];
   const freightItems: string[] = [];
 
   cart.forEach(item => {
@@ -162,13 +163,13 @@ export const calcShipping = (cart: CartItem[], subtotal: number, method: Deliver
       if (prof.kg > FREIGHT_KG) {
         if (!freightItems.includes(item.product.name)) freightItems.push(item.product.name);
       } else {
-        units.push({ kg: prof.kg, letterbox: prof.letterbox, name: item.product.name });
+        units.push({ kg: prof.kg, name: item.product.name });
       }
     }
   });
 
   if (units.length === 0) {
-    return { fee: 0, fullFee: 0, parcels: [], totalKg: 0, letterbox: false, freeApplied: false, heavyFee: 0, freightItems };
+    return { fee: 0, fullFee: 0, parcels: [], totalKg: 0, freeApplied: false, heavyFee: 0, freightItems };
   }
 
   // 1) produkty cięższe niż 23 kg – każdy osobno
@@ -176,22 +177,20 @@ export const calcShipping = (cart: CartItem[], subtotal: number, method: Deliver
   const normalUnits = units.filter(u => u.kg <= MAX_PARCEL_KG).sort((a, b) => b.kg - a.kg);
 
   // 2) reszta – pakowanie do paczek po max 23 kg (first-fit decreasing)
-  const bins: { kg: number; letterbox: boolean }[] = [];
+  const bins: { kg: number }[] = [];
   normalUnits.forEach(u => {
     const bin = bins.find(b => b.kg + u.kg <= MAX_PARCEL_KG);
-    if (bin) {
-      bin.kg += u.kg;
-      bin.letterbox = bin.letterbox && u.letterbox;
-    } else bins.push({ kg: u.kg, letterbox: u.letterbox });
+    if (bin) bin.kg += u.kg;
+    else bins.push({ kg: u.kg });
   });
 
   const parcels: Parcel[] = [
     ...bins.map(b => {
-      const tier = tierFor(b.kg, b.letterbox);
+      const tier = tierFor(b.kg);
       return { kg: round2(b.kg), tier, price: TIERS[tier][method], standard: true };
     }),
     ...heavyUnits.map(u => {
-      const tier = tierFor(u.kg, false);
+      const tier = tierFor(u.kg);
       return { kg: round2(u.kg), tier, price: TIERS[tier][method], standard: false };
     }),
   ];
@@ -206,7 +205,6 @@ export const calcShipping = (cart: CartItem[], subtotal: number, method: Deliver
     fullFee,
     parcels,
     totalKg: round2(units.reduce((s, u) => s + u.kg, 0)),
-    letterbox: parcels.length === 1 && parcels[0].tier === 'letterbox',
     freeApplied,
     heavyFee,
     freightItems,
@@ -217,7 +215,7 @@ export const calcShipping = (cart: CartItem[], subtotal: number, method: Deliver
 export const quoteForProduct = (product: Product, method: DeliveryMethod = 'home') => {
   const prof = getShippingProfile(product);
   if (prof.kg > FREIGHT_KG) return { freight: true as const, kg: prof.kg };
-  const tier = tierFor(prof.kg, prof.letterbox);
+  const tier = tierFor(prof.kg);
   return { freight: false as const, kg: prof.kg, tier, price: TIERS[tier][method], heavy: prof.kg > MAX_PARCEL_KG };
 };
 

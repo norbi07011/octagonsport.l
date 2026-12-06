@@ -197,7 +197,7 @@ const returns: LegalDoc = {
       { t: 'h', text: 'Verzending' },
       { t: 'ul', items: [
         'We verzenden binnen Nederland met Track & Trace. Levertijd: 7–10 werkdagen na betaling.',
-        'Verzendkosten op basis van gewicht: brievenbuspakje (tot 2 kg) €4,95 · pakket tot 10 kg €7,95 · 10–23 kg €17,95 · zwaar pakket 23–31,5 kg €34,95 · 31,5–40 kg €49,95. Ophalen bij een PostNL-punt is bij pakketten €0,50 goedkoper.',
+        'Verzending kost €7,95 per pakket. Zwaardere pakketten: 10–23 kg €17,95 · zwaar pakket 23–31,5 kg €34,95 · 31,5–40 kg €49,95. Ophalen bij een PostNL-punt is bij pakketten €0,50 goedkoper.',
         'Gratis verzending vanaf €99 (geldt voor pakketten tot 23 kg).',
         'Artikelen boven 40 kg (gevulde bokszakken) gaan per pallet; vraag via WhatsApp een prijsopgave aan.',
       ] },
@@ -239,7 +239,7 @@ const returns: LegalDoc = {
       { t: 'h', text: 'Shipping' },
       { t: 'ul', items: [
         'We ship within the Netherlands with a tracking code. Delivery time: 7–10 business days after payment.',
-        'Shipping costs by weight: letterbox parcel (up to 2 kg) €4.95 · parcel up to 10 kg €7.95 · 10–23 kg €17.95 · heavy parcel 23–31.5 kg €34.95 · 31.5–40 kg €49.95. Collecting at a PostNL point is €0.50 cheaper for parcels.',
+        'Shipping costs €7.95 per parcel. Heavier parcels: 10–23 kg €17.95 · heavy parcel 23–31.5 kg €34.95 · 31.5–40 kg €49.95. Collecting at a PostNL point is €0.50 cheaper for parcels.',
         'Free shipping from €99 (for parcels up to 23 kg).',
         'Items over 40 kg (filled heavy bags) ship on a pallet; ask for a quote via WhatsApp.',
       ] },
@@ -281,7 +281,7 @@ const returns: LegalDoc = {
       { t: 'h', text: 'Dostawa' },
       { t: 'ul', items: [
         'Wysyłamy na terenie Holandii z numerem śledzenia. Czas dostawy: 7–10 dni roboczych od płatności.',
-        'Koszt wysyłki zależy od wagi: paczka do skrzynki (do 2 kg) €4,95 · paczka do 10 kg €7,95 · 10–23 kg €17,95 · ciężka paczka 23–31,5 kg €34,95 · 31,5–40 kg €49,95. Odbiór w punkcie PostNL jest o €0,50 tańszy.',
+        'Wysyłka kosztuje €7,95 za paczkę. Cięższe paczki: 10–23 kg €17,95 · ciężka paczka 23–31,5 kg €34,95 · 31,5–40 kg €49,95. Odbiór w punkcie PostNL jest o €0,50 tańszy.',
         'Darmowa dostawa od €99 (dla paczek do 23 kg).',
         'Produkty powyżej 40 kg (wypełnione worki) wysyłamy na palecie – zapytaj o cenę przez WhatsApp.',
       ] },

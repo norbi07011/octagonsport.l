@@ -239,7 +239,10 @@ export const CheckoutPage: React.FC = () => {
                 ))}
               </div>
               <div className="mt-4 space-y-1 border border-neutral-800 bg-[#121212] p-3 text-[11px] font-mono text-neutral-300">
-                <div className="flex justify-between"><span className="text-neutral-500">{tr('Geschat gewicht', 'Estimated weight', 'Szacowana waga')}</span><span>≈ {quote.totalKg.toFixed(1).replace('.', ',')} kg</span></div>
+                {/* zwykła paczka: sama cena; wagę pokazujemy tylko przy cięższych / kilku paczkach */}
+                {(quote.parcels.length > 1 || quote.parcels.some(pc => pc.tier !== 'small')) && (
+                  <div className="flex justify-between"><span className="text-neutral-500">{tr('Geschat gewicht', 'Estimated weight', 'Szacowana waga')}</span><span>≈ {quote.totalKg.toFixed(1).replace('.', ',')} kg</span></div>
+                )}
                 {quote.parcels.map((pc, i) => (
                   <div key={i} className="flex justify-between gap-3"><span>{quote.parcels.length > 1 ? `${i + 1}. ` : ''}{TIERS[pc.tier].label[lang]}</span><span>{formatEur(pc.price)}</span></div>
                 ))}
