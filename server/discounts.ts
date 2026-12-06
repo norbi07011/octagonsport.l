@@ -30,12 +30,9 @@ export const DISCOUNT_CODES: DiscountCode[] = [
   { code: 'HIGHKICK', percent: 10, minSubtotal: 0, active: true, partner: 'Highkick' },
   { code: 'SLAVIA_FIGHT', percent: 10, minSubtotal: 0, active: true, partner: 'Slavia Fight' },
   { code: 'ERYCZEK20', percent: 10, minSubtotal: 0, active: true, partner: 'Eryczek' },
-  // Kody ogólne sklepu (26.11.2026) – % od wartości produktów, bez minimum.
-  { code: 'OCTAGON20', percent: 20, minSubtotal: 0, active: true, partner: '' },
-  { code: 'SUMMER30', percent: 30, minSubtotal: 0, active: true, partner: '' },
+  // Kody ogólne sklepu – % od wartości produktów, bez minimum.
+  // (kody z Black Friday – OCTAGON20, SUMMER30, LEGGINS2 – usunięte 7.12.2026)
   { code: 'SANTA', percent: 20, minSubtotal: 0, active: true, partner: '' },
-  // 10% tylko na legginsy (od jednej pary); reszta koszyka i wysyłka bez rabatu.
-  { code: 'LEGGINS2', percent: 10, minSubtotal: 0, active: true, partner: '', only: { subcategory: 'leggings' } },
 ];
 
 export const normalizeCode = (raw: unknown) => String(raw || '').trim().toUpperCase().replace(/\s+/g, '').slice(0, 40);
