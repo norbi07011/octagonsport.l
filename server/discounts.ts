@@ -21,7 +21,7 @@ export interface DiscountCode {
 
 export const DISCOUNT_CODES: DiscountCode[] = [
   // Ustalenie właściciela (27.10.2026): każdy kod = 10% od całego rachunku, bez minimum i bez innych warunków.
-  { code: 'DJZIBI', percent: 10, minSubtotal: 0, active: true, partner: 'DJ Zibi' },
+  { code: 'DJZIBI', percent: 20, minSubtotal: 0, active: true, partner: 'DJ Zibi' }, // od 6.12.2026: 20% (wcześniej 10%)
   { code: 'BALAGANKUBA', percent: 10, minSubtotal: 0, active: true, partner: 'Bałagan Team – Kuba' },
   { code: 'RS6', percent: 10, minSubtotal: 0, active: true, partner: '' },
   { code: 'KICKDOMINIK5', percent: 10, minSubtotal: 0, active: true, partner: 'Dominik (kickboks)' },
@@ -32,6 +32,7 @@ export const DISCOUNT_CODES: DiscountCode[] = [
   // Kody ogólne sklepu (26.11.2026) – % od całego rachunku, bez minimum.
   { code: 'OCTAGON20', percent: 20, minSubtotal: 0, active: true, partner: '' },
   { code: 'SUMMER30', percent: 30, minSubtotal: 0, active: true, partner: '' },
+  { code: 'SANTA', percent: 20, minSubtotal: 0, active: true, partner: '' },
   // 10% tylko na legginsy (od jednej pary); reszta koszyka i wysyłka bez rabatu.
   { code: 'LEGGINS2', percent: 10, minSubtotal: 0, active: true, partner: '', only: { subcategory: 'leggings' } },
 ];
