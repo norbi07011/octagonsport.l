@@ -1,6 +1,6 @@
 // Kody rabatowe – TYLKO na serwerze (nie trafiają do kodu strony, więc nie da się ich podejrzeć).
 // Żeby dodać / wyłączyć kod: zmień listę poniżej i wypchnij do GitHub (Netlify przebuduje sklep).
-//   percent        – rabat w % od CAŁEGO rachunku (produkty + wysyłka)
+//   percent        – rabat w % od wartości PRODUKTÓW (wysyłka zawsze w pełnej cenie, kod jej nie obniża)
 //   minSubtotal    – minimalna wartość produktów (€), 0 = brak minimum
 //   firstOrderOnly – tylko dla klientów, którzy jeszcze nic nie kupili w tym sklepie (sprawdzane po e-mailu w Mollie)
 //   active         – false = kod wyłączony
@@ -20,7 +20,8 @@ export interface DiscountCode {
 }
 
 export const DISCOUNT_CODES: DiscountCode[] = [
-  // Ustalenie właściciela (27.10.2026): każdy kod = 10% od całego rachunku, bez minimum i bez innych warunków.
+  // Kody partnerów: % od wartości produktów, bez minimum i bez innych warunków.
+  // (do 6.12.2026 rabat liczył się też od wysyłki – zmienione na prośbę właściciela)
   { code: 'DJZIBI', percent: 20, minSubtotal: 0, active: true, partner: 'DJ Zibi' }, // od 6.12.2026: 20% (wcześniej 10%)
   { code: 'BALAGANKUBA', percent: 10, minSubtotal: 0, active: true, partner: 'Bałagan Team – Kuba' },
   { code: 'RS6', percent: 10, minSubtotal: 0, active: true, partner: '' },
@@ -29,7 +30,7 @@ export const DISCOUNT_CODES: DiscountCode[] = [
   { code: 'HIGHKICK', percent: 10, minSubtotal: 0, active: true, partner: 'Highkick' },
   { code: 'SLAVIA_FIGHT', percent: 10, minSubtotal: 0, active: true, partner: 'Slavia Fight' },
   { code: 'ERYCZEK20', percent: 10, minSubtotal: 0, active: true, partner: 'Eryczek' },
-  // Kody ogólne sklepu (26.11.2026) – % od całego rachunku, bez minimum.
+  // Kody ogólne sklepu (26.11.2026) – % od wartości produktów, bez minimum.
   { code: 'OCTAGON20', percent: 20, minSubtotal: 0, active: true, partner: '' },
   { code: 'SUMMER30', percent: 30, minSubtotal: 0, active: true, partner: '' },
   { code: 'SANTA', percent: 20, minSubtotal: 0, active: true, partner: '' },

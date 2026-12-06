@@ -100,14 +100,14 @@ export default async function handler(req: any, res: any) {
   const quote = calcShipping(cart, subtotal, delivery);
   if (quote.freightItems.length) return fail(400, 'freight');
 
-  // --- kod rabatowy (liczony tylko tutaj, na serwerze): % od CAŁEGO rachunku (produkty + wysyłka)
+  // --- kod rabatowy (liczony tylko tutaj, na serwerze): % od wartości produktów; wysyłka zawsze w pełnej cenie
   let discount = 0;
   let discountCode = '';
   let discountPercent = 0;
   if (normalizeCode(body.discountCode)) {
     let r;
     try {
-      r = await checkDiscount(body.discountCode, round2(subtotal + quote.fee), customer.email, cart);
+      r = await checkDiscount(body.discountCode, subtotal, customer.email, cart);
     } catch (e: any) {
       console.error('Discount check error', e?.status, e?.message);
       return fail(502, 'mollie');

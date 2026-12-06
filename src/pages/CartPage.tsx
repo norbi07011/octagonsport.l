@@ -45,8 +45,8 @@ export const CartPage: React.FC = () => {
     products
   } = useStore();
 
-  // kod rabatowy (podgląd – ostatecznie liczy serwer): % od całego rachunku (produkty + wysyłka)
-  const disc = useDiscount(Math.round((subtotal + shippingFee) * 100) / 100, language, cart);
+  // kod rabatowy (podgląd – ostatecznie liczy serwer): % od wartości produktów, wysyłka bez rabatu
+  const disc = useDiscount(subtotal, language, cart);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   // Recommendations: products not in cart

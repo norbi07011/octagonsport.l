@@ -47,8 +47,8 @@ export const CheckoutPage: React.FC = () => {
   const quote = calcShipping(cart, subtotal, delivery);
   const homeQuote = calcShipping(cart, subtotal, 'home');
   const pickupQuote = calcShipping(cart, subtotal, 'pickup');
-  // kod rabatowy (podgląd – ostatecznie liczy serwer): % od całego rachunku (produkty + wysyłka)
-  const disc = useDiscount(Math.round((subtotal + quote.fee) * 100) / 100, lang, cart);
+  // kod rabatowy (podgląd – ostatecznie liczy serwer): % od wartości produktów, wysyłka bez rabatu
+  const disc = useDiscount(subtotal, lang, cart);
   const total = Math.round((subtotal + quote.fee - disc.amount) * 100) / 100;
   const vat = Math.round((total * 21) / 121 * 100) / 100;
 
