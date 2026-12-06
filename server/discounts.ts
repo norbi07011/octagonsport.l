@@ -30,6 +30,7 @@ export const DISCOUNT_CODES: DiscountCode[] = [
   { code: 'HIGHKICK', percent: 10, minSubtotal: 0, active: true, partner: 'Highkick' },
   { code: 'SLAVIA_FIGHT', percent: 10, minSubtotal: 0, active: true, partner: 'Slavia Fight' },
   { code: 'ERYCZEK20', percent: 10, minSubtotal: 0, active: true, partner: 'Eryczek' },
+  { code: 'ODZERA15', percent: 15, minSubtotal: 0, active: true, partner: 'Od Zera Do Tajlandii (@odzera_do_tajlandii)' },
   // Kody ogólne sklepu – % od wartości produktów, bez minimum.
   // (kody z Black Friday – OCTAGON20, SUMMER30, LEGGINS2 – usunięte 6.12.2026)
   { code: 'SANTA', percent: 20, minSubtotal: 0, active: true, partner: '' },
