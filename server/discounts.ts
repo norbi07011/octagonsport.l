@@ -31,6 +31,7 @@ export const DISCOUNT_CODES: DiscountCode[] = [
   { code: 'SLAVIA_FIGHT', percent: 10, minSubtotal: 0, active: true, partner: 'Slavia Fight' },
   { code: 'ERYCZEK20', percent: 10, minSubtotal: 0, active: true, partner: 'Eryczek' },
   { code: 'ODZERADOTAJLANDII', percent: 15, minSubtotal: 0, active: true, partner: 'Od Zera Do Tajlandii (@odzera_do_tajlandii)' },
+  { code: 'SUPLEX', percent: 15, minSubtotal: 0, active: true, partner: 'Suplex Fight Club (@suplex_antwerpen)' },
   // Kody ogólne sklepu – % od wartości produktów, bez minimum.
   // (kody z Black Friday – OCTAGON20, SUMMER30, LEGGINS2 – usunięte 6.12.2026)
   { code: 'SANTA', percent: 20, minSubtotal: 0, active: true, partner: '' },
