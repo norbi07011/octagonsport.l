@@ -145,6 +145,25 @@ export const PARTNERS: Partner[] = [
     ],
   },
   {
+    id: 'suplex-fight-club',
+    name: 'Suplex Fight Club',
+    logoShape: 'photo',
+    glow: 'rgba(215,25,32,.26)',
+    role: { nl: 'Partner · Vechtsportclub', en: 'Partner · Fight club', pl: 'Partner · Klub sportów walki' },
+    description: {
+      nl: 'Suplex Fight Club – Elite Squad – is een vechtsportclub uit Antwerpen, opgericht in 2024, met worstelen en grappling in het hart van de club. Volg de club op Instagram voor trainingen en nieuws van de mat.',
+      en: 'Suplex Fight Club – Elite Squad – is a combat sports club from Antwerp, founded in 2024, with wrestling and grappling at its heart. Follow the club on Instagram for training and news from the mat.',
+      pl: 'Suplex Fight Club – Elite Squad – to klub sportów walki z Antwerpii, działający od 2024 roku, w którym królują zapasy i grappling. Obserwuj klub na Instagramie: treningi i wieści z maty.',
+    },
+    logo: '/images/partners/suplex-fight-club-logo.webp',
+    tags: [
+      { nl: 'Worstelen', en: 'Wrestling', pl: 'Zapasy' },
+      { nl: 'Grappling', en: 'Grappling', pl: 'Grappling' },
+      { nl: 'Antwerpen', en: 'Antwerp', pl: 'Antwerpia' },
+    ],
+    links: [{ type: 'instagram', url: 'https://www.instagram.com/suplex_antwerpen/', label: '@suplex_antwerpen' }],
+  },
+  {
     id: 'norbs-service',
     name: 'Norbs Service',
     logoShape: 'square',
