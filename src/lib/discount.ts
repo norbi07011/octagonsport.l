@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { scopedAmount, ScopeLine, ScopeRule } from './scopedDiscount';
+import { isPromoActive } from '../config/promo';
 
 /*
  * Kod rabatowy po stronie przeglądarki – tylko PODGLĄD (koszyk i kasa).
@@ -41,7 +42,8 @@ export function useDiscount(subtotal: number, lang: string, cart: ScopeLine[] = 
   }, []);
 
   const belowMin = !!applied && subtotal < applied.minSubtotal;
-  const amount = !applied || belowMin ? 0 : applied.only ? scopedAmount(applied.only, applied.percent, cart) : Math.round(subtotal * applied.percent) / 100;
+  // w czasie promocji świątecznej kody się nie łączą – rabat z kodu wynosi 0
+  const amount = !applied || belowMin || isPromoActive() ? 0 : applied.only ? scopedAmount(applied.only, applied.percent, cart) : Math.round(subtotal * applied.percent) / 100;
   /** kod na wybrane produkty jest wpisany, ale w koszyku nie ma tych produktów */
   const scopeMissing = !!applied?.only && amount <= 0;
 

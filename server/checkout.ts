@@ -112,6 +112,8 @@ export default async function handler(req: any, res: any) {
       console.error('Discount check error', e?.status, e?.message);
       return fail(502, 'mollie');
     }
+    // promocja świąteczna: kod się nie łączy – pomijamy go po cichu, ceny są już obniżone
+    if (!r.ok && r.reason === 'promo') r = { ok: true as const, code: '', percent: 0, amount: 0, minSubtotal: 0, firstOrderOnly: false };
     if (!r.ok) return fail(400, r.reason === 'min' ? 'codeMin' : r.reason === 'used' ? 'codeUsed' : r.reason === 'scope' ? 'codeScope' : 'codeUnknown', { discountError: r.reason });
     discount = r.amount;
     discountCode = r.code;

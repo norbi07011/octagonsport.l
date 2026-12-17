@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Loader2, Tag, X } from 'lucide-react';
 import { formatEur } from '../../config/shipping';
 import type { useDiscount } from '../../lib/discount';
+import { isPromoActive, XMAS_PROMO } from '../../config/promo';
 
 type D = ReturnType<typeof useDiscount>;
 
@@ -9,6 +10,21 @@ type D = ReturnType<typeof useDiscount>;
 export const DiscountBox: React.FC<{ d: D; lang: string }> = ({ d, lang }) => {
   const [input, setInput] = useState('');
   const tr = (nl: string, en: string, pl: string) => (lang === 'pl' ? pl : lang === 'en' ? en : nl);
+
+  // Promocja świąteczna: zamiast pola na kod pokazujemy, że rabat jest już w cenach
+  if (isPromoActive()) {
+    return (
+      <div className="border border-[#D71920]/50 bg-[#D71920]/10 px-3 py-2.5">
+        <p className="flex items-center gap-2 font-condensed text-sm font-bold uppercase tracking-wider text-white">
+          <Tag className="h-4 w-4 shrink-0 text-[#D71920]" />
+          {tr(`Kerstactie · −${XMAS_PROMO.PERCENT}% op alles`, `Christmas sale · −${XMAS_PROMO.PERCENT}% on everything`, `Promocja świąteczna · −${XMAS_PROMO.PERCENT}% na wszystko`)}
+        </p>
+        <p className="mt-1 text-[11px] leading-relaxed text-neutral-300">
+          {tr('De korting is al verwerkt in de prijzen. Kortingscodes zijn tijdens de actie niet te combineren.', 'The discount is already included in the prices. Discount codes can’t be combined during the sale.', 'Rabat jest już w cenach. Kody rabatowe nie łączą się z promocją.')}
+        </p>
+      </div>
+    );
+  }
 
   if (d.applied) {
     const warn = d.belowMin || d.scopeMissing;

@@ -95,11 +95,16 @@ for (const [route, t, d, img] of PAGES) {
   write(route, render({ title: `${t} | OctagonSportNL`, description: d, image: img, url: SITE + route }));
 }
 
+// Promocja świąteczna – te same wartości co w src/config/promo.ts (tam jest opis).
+const PROMO = { enabled: true, percent: 30, endAt: Date.UTC(2026, 11, 27, 23, 0, 0), validUntil: '2026-12-27' };
+const promoOn = PROMO.enabled && Date.now() < PROMO.endAt;
+const shopPrice = p => (promoOn ? Math.round(Number(p.priceEur) * (100 - PROMO.percent)) / 100 : Number(p.priceEur));
+
 // Produkty
 let count = 0;
 for (const p of products) {
   const route = `/product/${p.slug}`;
-  const desc = clip(`${(p.short && p.short.nl) || p.name}`, 140) + ` – €${Number(p.priceEur).toFixed(2).replace('.', ',')}`;
+  const desc = clip(`${(p.short && p.short.nl) || p.name}`, 140) + ` – €${shopPrice(p).toFixed(2).replace('.', ',')}`;
   const jsonld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -112,7 +117,8 @@ for (const p of products) {
       '@type': 'Offer',
       url: SITE + route,
       priceCurrency: 'EUR',
-      price: Number(p.priceEur).toFixed(2),
+      price: shopPrice(p).toFixed(2),
+      ...(promoOn ? { priceValidUntil: PROMO.validUntil } : {}),
       availability: Number(p.stock) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'OctagonSportNL' },

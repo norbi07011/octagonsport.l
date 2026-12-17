@@ -7,6 +7,7 @@
 //   partner        – czyj to kod (pokazywane w panelu /beheer → zakładka „Kody”)
 //   only           – kod tylko na wybrane produkty: procent liczony wyłącznie od produktów z tej podkategorii
 import { mollie, round2 } from './shared';
+import { isPromoActive } from '../src/config/promo';
 import { scopedAmount, ScopeLine, ScopeRule } from '../src/lib/scopedDiscount';
 
 export interface DiscountCode {
@@ -41,7 +42,7 @@ export const normalizeCode = (raw: unknown) => String(raw || '').trim().toUpperC
 
 export type DiscountCheck =
   | { ok: true; code: string; percent: number; amount: number; minSubtotal: number; firstOrderOnly: boolean; only?: ScopeRule }
-  | { ok: false; reason: 'unknown' | 'min' | 'used' | 'scope'; minSubtotal?: number; only?: ScopeRule };
+  | { ok: false; reason: 'unknown' | 'min' | 'used' | 'scope' | 'promo'; minSubtotal?: number; only?: ScopeRule };
 
 /** Czy ten e-mail ma już opłacone zamówienie (przegląda ostatnie płatności w Mollie). */
 export async function hasPaidBefore(email: string): Promise<boolean> {
@@ -71,6 +72,8 @@ export async function checkDiscount(raw: unknown, subtotal: number, email?: stri
   const key = normalizeCode(raw).replace(/[^A-Z0-9]/g, '');
   const d = key ? DISCOUNT_CODES.find(c => c.active && c.code.replace(/[^A-Z0-9]/g, '') === key) : undefined;
   if (!d) return { ok: false, reason: 'unknown' };
+  // w czasie promocji świątecznej (−30% na wszystko) kody się z nią nie łączą
+  if (isPromoActive()) return { ok: false, reason: 'promo' };
   if (subtotal < d.minSubtotal) return { ok: false, reason: 'min', minSubtotal: d.minSubtotal };
   if (d.firstOrderOnly && email && (await hasPaidBefore(email))) return { ok: false, reason: 'used' };
   if (d.only) {

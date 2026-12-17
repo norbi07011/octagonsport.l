@@ -9,6 +9,7 @@ import { NEW_ARRIVALS } from './newArrivals';
 import catalog from './catalog.json';
 import { Product, Language, ProductCategory, SportDiscipline } from '../types';
 import { calcPriceEur } from '../config/pricing';
+import { isPromoActive, promoPrice } from '../config/promo';
 
 interface RawCatalogProduct {
   id: string;
@@ -51,7 +52,8 @@ export const SUBCATEGORIES: Record<string, SubcategoryInfo> = (catalog as any).s
 
 const toProduct = (r: RawCatalogProduct): Product => {
   const sub = SUBCATEGORIES[r.subcategory];
-  return {
+  const basePrice = r.priceEur ?? calcPriceEur(r.pricePln);
+  const product: Product = {
     id: r.id,
     slug: r.slug,
     name: r.name,
@@ -63,7 +65,7 @@ const toProduct = (r: RawCatalogProduct): Product => {
     shortDescription_en: r.short.en,
     shortDescription_pl: r.short.pl,
     descKey: r.descKey,
-    price: r.priceEur ?? calcPriceEur(r.pricePln),
+    price: basePrice,
     compareAtPrice: r.compareAtEur,
     currency: 'EUR',
     images: r.images,
@@ -90,6 +92,17 @@ const toProduct = (r: RawCatalogProduct): Product => {
     rating: 0,
     reviewCount: 0,
   };
+  // Promocja świąteczna (src/config/promo.ts): cena liczona przy każdym odczycie, więc po końcu
+  // promocji sama wraca do normalnej – także na serwerze, który liczy kwotę do zapłaty.
+  Object.defineProperty(product, 'price', {
+    enumerable: true,
+    get: () => (isPromoActive() ? promoPrice(basePrice) : basePrice),
+  });
+  Object.defineProperty(product, 'compareAtPrice', {
+    enumerable: true,
+    get: () => (isPromoActive() ? r.compareAtEur ?? basePrice : r.compareAtEur),
+  });
+  return product;
 };
 
 const RAW = (catalog as any).products as RawCatalogProduct[];

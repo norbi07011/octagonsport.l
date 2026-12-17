@@ -5,6 +5,7 @@ import { SHOWCASES } from '../data/showcases';
 import { KidsFighterSelect } from '../components/showcase/KidsFighterSelect';
 import { KidsGearUp } from '../components/showcase/KidsGearUp';
 import { ArenaHero } from '../components/home/ArenaHero';
+import { XmasCountdown } from '../components/home/XmasCountdown';
 import { NewArrivals } from '../components/home/NewArrivals';
 import { DropSpotlight } from '../components/home/DropSpotlight';
 import { subscribeNewsletter, NEWSLETTER_ERROR } from '../lib/newsletter';
@@ -72,6 +73,9 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#050505] text-white">
+      {/* Promocja świąteczna: wielki licznik (znika sam po końcu promocji) */}
+      <XmasCountdown />
+
       {/* SECTION 01 — HERO „ARENA”: klatka oktagonu 3D + orbita produktów (bez zdjęcia) */}
       <ArenaHero />
 

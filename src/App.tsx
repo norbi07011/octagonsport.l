@@ -33,6 +33,7 @@ import { FloatingCartWidget } from './components/commerce/FloatingCartWidget';
 import { ComparisonFloatingBar } from './components/commerce/ComparisonFloatingBar';
 import { WhatsAppWidget } from './components/layout/WhatsAppWidget';
 import { CookieNotice } from './components/layout/CookieNotice';
+import { XmasStrip } from './components/home/XmasCountdown';
 
 import { CheckCircle2, Info } from 'lucide-react';
 
@@ -148,6 +149,9 @@ const AppContent: React.FC = () => {
         isMobileMenuOpen={isMobileMenuOpen} 
         onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
       />
+
+      {/* Pasek promocji świątecznej z licznikiem – na stronie głównej jest zamiast niego wielki licznik */}
+      {!(currentPath.split('?')[0] === '/' || currentPath === '') && <XmasStrip />}
 
       {/* 3. Mobile Navigation Drawer */}
       <MobileMenu 
